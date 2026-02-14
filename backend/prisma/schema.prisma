@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model EmailJob {
+  id          Int      @id @default(autoincrement())
+  to          String
+  subject     String
+  body        String
+  scheduledAt DateTime
+  status      String   @default("pending") // pending, sent, failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
